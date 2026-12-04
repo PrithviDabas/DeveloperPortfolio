@@ -1,0 +1,13 @@
+{
+  echo "=== lscpu ==="
+  lscpu | grep -E "Model name|CPU\(s\):"
+  echo ""
+  echo "=== free -h ==="
+  free -h
+  echo ""
+  echo "=== lsblk ==="
+  lsblk -d -o NAME,SIZE,ROTA,TYPE
+  echo ""
+  echo "=== uname -a ==="
+  uname -a
+} > Linux/command_outputs.txt
