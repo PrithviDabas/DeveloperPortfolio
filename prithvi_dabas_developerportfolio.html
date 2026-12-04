@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prithvi Dabas — DeveloperPortfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9fa',
+              100: '#d8f0f3',
+              500: '#147a8c',
+              600: '#0f4c5c',
+              700: '#0b3945',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .code-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .code-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white shadow-lg dark:bg-teal-600">
+    <i data-lucide="check-circle-2" class="h-4 w-4"></i>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 font-bold tracking-tight text-brand-600 dark:text-teal-400">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-extrabold text-white dark:bg-teal-500 dark:text-slate-950">PD</span>
+        <span class="text-base sm:text-lg">DeveloperPortfolio</span>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex">
+        <a href="#about" class="hover:text-brand-600 dark:hover:text-teal-400 transition-colors">About</a>
+        <a href="#labs" class="hover:text-brand-600 dark:hover:text-teal-400 transition-colors">Capstone Labs</a>
+        <a href="#api-live" class="hover:text-brand-600 dark:hover:text-teal-400 transition-colors">GitHub API</a>
+        <a href="#roadmap" class="hover:text-brand-600 dark:hover:text-teal-400 transition-colors">Roadmap</a>
+        <a href="#contact" class="hover:text-brand-600 dark:hover:text-teal-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors">
+          <i id="theme-icon-sun" data-lucide="sun" class="hidden h-4 w-4"></i>
+          <i id="theme-icon-moon" data-lucide="moon" class="h-4 w-4"></i>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 md:hidden">
+          <i data-lucide="menu" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950 md:hidden">
+      <div class="flex flex-col gap-2 text-sm font-medium">
+        <a href="#about" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-900">About</a>
+        <a href="#labs" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-900">Capstone Labs</a>
+        <a href="#api-live" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-900">GitHub API</a>
+        <a href="#roadmap" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-900">Roadmap</a>
+        <a href="#contact" class="mobile-nav-link rounded-md px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-10">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-brand-600 dark:border-teal-900/60 dark:bg-teal-950/60 dark:text-teal-300">
+            <span class="h-2 w-2 rounded-full bg-teal-500"></span>
+            B.Tech. CSE · Batch 2026–2030 · Roll No: 2601410052
+          </div>
+          <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+            Hi, I'm <span class="text-brand-600 dark:text-teal-400">Prithvi Dabas</span>
+          </h1>
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+            Computer Science &amp; Engineering undergraduate at <strong>K.R. Mangalam University, Gurugram</strong>. This portfolio showcases my Semester 1 Beginner Developer Ecosystem Capstone across Linux documentation, Bash automation, Git &amp; REST APIs in Python, and web development.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#labs" class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400 transition-colors">
+              <i data-lucide="terminal" class="h-4 w-4"></i>
+              Explore Capstone Labs
+            </a>
+            <a href="https://github.com/PrithviDabas" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 transition-colors">
+              <i data-lucide="github" class="h-4 w-4"></i>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/prithvi-dabas-831598215/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 transition-colors">
+              <i data-lucide="linkedin" class="h-4 w-4"></i>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-900 p-4 font-mono text-xs text-slate-200 shadow-inner dark:border-slate-700">
+            <div class="mb-3 flex items-center gap-1.5 border-b border-slate-800 pb-2 text-slate-400">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+              <span class="ml-2 text-[11px]">DeveloperPortfolio/</span>
+            </div>
+            <pre class="leading-6 text-teal-300">├── Linux/         <span class="text-slate-400"># CO1</span>
+├── ShellScripts/  <span class="text-slate-400"># CO2</span>
+├── API/           <span class="text-slate-400"># CO3</span>
+├── Portfolio/     <span class="text-slate-400"># CO4</span>
+├── Screenshots/   <span class="text-slate-400"># Proof</span>
+├── index.html     <span class="text-slate-400"># Web UI</span>
+└── README.md      <span class="text-slate-400"># Docs</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Skills -->
+    <section id="about" class="mt-14 scroll-mt-20">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">About &amp; Technical Stack</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Core foundations built during Semester 1 at K.R. Mangalam University.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-brand-600 dark:bg-teal-950 dark:text-teal-400">
+            <i data-lucide="cpu" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-3 font-semibold text-slate-900 dark:text-white">Linux &amp; Systems</h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">Hardware inspection with <code class="font-mono text-xs">lscpu</code>, <code class="font-mono text-xs">free -h</code>, <code class="font-mono text-xs">lsblk</code>, <code class="font-mono text-xs">uname -a</code>, and binary math.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-brand-600 dark:bg-teal-950 dark:text-teal-400">
+            <i data-lucide="terminal-square" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-3 font-semibold text-slate-900 dark:text-white">Bash Automation</h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">Executable shell scripts (<code class="font-mono text-xs">chmod +x</code>) for workstation diagnostics and repo structure audits.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-brand-600 dark:bg-teal-950 dark:text-teal-400">
+            <i data-lucide="braces" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-3 font-semibold text-slate-900 dark:text-white">Python &amp; REST APIs</h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">Querying public APIs, handling HTTP responses, and parsing JSON payloads with Python 3.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-brand-600 dark:bg-teal-950 dark:text-teal-400">
+            <i data-lucide="layout-grid" class="h-5 w-5"></i>
+          </div>
+          <h3 class="mt-3 font-semibold text-slate-900 dark:text-white">Web Development I</h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">Semantic HTML5, CSS3 Flexbox &amp; Grid, JavaScript (ES6+), Git, and Markdown documentation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Capstone Labs Section -->
+    <section id="labs" class="mt-14 scroll-mt-20">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Capstone Labs (CO1 – CO4)</h2>
+      <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Switch tabs to inspect each lab's deliverables, test the interactive binary converter, or preview scripts.</p>
+
+      <!-- Tab Buttons -->
+      <div role="tablist" aria-label="Capstone Labs" class="mt-5 flex flex-wrap gap-2">
+        <button type="button" role="tab" data-tab="co1" aria-selected="true" class="lab-tab rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white dark:bg-teal-500 dark:text-slate-950">Q1 · Linux &amp; Binary (CO1)</button>
+        <button type="button" role="tab" data-tab="co2" aria-selected="false" class="lab-tab rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800">Q2 · Shell Scripts (CO2)</button>
+        <button type="button" role="tab" data-tab="co3" aria-selected="false" class="lab-tab rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800">Q3 · Python API (CO3)</button>
+        <button type="button" role="tab" data-tab="co4" aria-selected="false" class="lab-tab rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800">Q4 · Portfolio &amp; Projects (CO4)</button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+
+        <!-- CO1 Panel -->
+        <div id="panel-co1" class="lab-panel grid gap-6 lg:grid-cols-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-teal-400">Linux/system_profile.md</span>
+            <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Workstation Hardware Commands</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Collected CPU, memory, disk type (<code class="font-mono text-xs">ROTA=0</code> SSD / <code class="font-mono text-xs">ROTA=1</code> HDD), and kernel version directly from the Linux terminal.</p>
+            <div class="mt-4 rounded-xl bg-slate-950 p-4 font-mono text-xs text-slate-200 code-scroll overflow-x-auto">
+              <div class="mb-2 flex items-center justify-between text-slate-400">
+                <span>bash</span>
+                <button type="button" data-copy-target="code-co1" class="copy-btn inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">
+                  <i data-lucide="copy" class="h-3 w-3"></i> Copy
+                </button>
+              </div>
+              <pre id="code-co1">lscpu | grep -E "Model name|CPU\(s\):"
+free -h
+lsblk -d -o NAME,SIZE,ROTA,TYPE
+uname -a</pre>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/60">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Interactive Decimal → Binary Step-by-Step</h3>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Enter any non-negative integer (try <strong>109</strong> or <strong>52</strong> from Roll No. 2601410052):</p>
+            <div class="mt-3 flex gap-2">
+              <input id="dec-input" type="number" min="0" max="65535" value="109" class="w-32 rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 focus:border-brand-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+              <button id="convert-btn" type="button" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 dark:bg-teal-500 dark:text-slate-950">Convert</button>
+              <button id="preset-52-btn" type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">Try 52</button>
+            </div>
+            <div id="binary-result" class="mt-4 rounded-lg border border-slate-200 bg-white p-3.5 font-mono text-xs text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"></div>
+          </div>
+        </div>
+
+        <!-- CO2 Panel -->
+        <div id="panel-co2" class="lab-panel hidden grid gap-6 lg:grid-cols-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-teal-400">ShellScripts/sysinfo.sh</span>
+            <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Executable Bash Diagnostics</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Made executable with <code class="font-mono text-xs">chmod +x ShellScripts/*.sh</code>. Prints student metadata alongside live CPU, memory, uptime, and disk metrics.</p>
+            <div class="mt-4 rounded-xl bg-slate-950 p-4 font-mono text-xs text-slate-200 code-scroll overflow-x-auto">
+              <div class="mb-2 flex items-center justify-between text-slate-400">
+                <span>ShellScripts/sysinfo.sh</span>
+                <button type="button" data-copy-target="code-co2" class="copy-btn inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">
+                  <i data-lucide="copy" class="h-3 w-3"></i> Copy
+                </button>
+              </div>
+              <pre id="code-co2">#!/usr/bin/env bash
+set -euo pipefail
+
+STUDENT_NAME="Prithvi Dabas"
+ROLL_NUMBER="2601410052"
+echo "Student Name  : $STUDENT_NAME"
+echo "Roll Number   : $ROLL_NUMBER"
+echo "Generated On  : $(date '+%Y-%m-%d %H:%M:%S')"
+echo "OS &amp; Kernel   : $(uname -s) $(uname -r)"
+echo "CPU Cores     : $(nproc)"
+free -h | awk 'NR==1 || NR==2 {print "  " $0}'</pre>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/60">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Simulated Terminal Output</h3>
+                <button id="run-sim-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 dark:bg-teal-500 dark:text-slate-950">
+                  <i data-lucide="play" class="h-3.5 w-3.5"></i> Run Preview
+                </button>
+              </div>
+              <pre id="sim-terminal" class="mt-3 rounded-lg bg-slate-950 p-4 font-mono text-xs leading-relaxed text-emerald-400 code-scroll overflow-x-auto">Click "Run Preview" to simulate ./ShellScripts/sysinfo.sh</pre>
+            </div>
+            <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Companion script <code class="font-mono">ShellScripts/repo_audit.sh</code> verifies all 5 required capstone folders and executable bits.</p>
+          </div>
+        </div>
+
+        <!-- CO3 Panel -->
+        <div id="panel-co3" class="lab-panel hidden grid gap-6 lg:grid-cols-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-teal-400">API/fetch_github_profile.py</span>
+            <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Python REST API Client</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Uses Python's standard library (<code class="font-mono text-xs">urllib.request</code> &amp; <code class="font-mono text-xs">json</code>) to query the GitHub REST API, save <code class="font-mono text-xs">API/github_profile.json</code>, and display parsed fields.</p>
+            <div class="mt-4 rounded-xl bg-slate-950 p-4 font-mono text-xs text-slate-200 code-scroll overflow-x-auto">
+              <div class="mb-2 flex items-center justify-between text-slate-400">
+                <span>API/fetch_github_profile.py</span>
+                <button type="button" data-copy-target="code-co3" class="copy-btn inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">
+                  <i data-lucide="copy" class="h-3 w-3"></i> Copy
+                </button>
+              </div>
+              <pre id="code-co3">import json, urllib.request
+from pathlib import Path
+
+API_URL = "https://api.github.com/users/PrithviDabas"
+req = urllib.request.Request(API_URL, headers={"User-Agent": "DeveloperPortfolio"})
+with urllib.request.urlopen(req, timeout=15) as res:
+    profile = json.loads(res.read().decode("utf-8"))
+
+Path("API/github_profile.json").write_text(json.dumps(profile, indent=2))
+print(profile["login"], "— Public Repos:", profile["public_repos"])</pre>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-center rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/60">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Try It Live Below</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">The section right below connects directly to <code class="font-mono text-xs">https://api.github.com/users/PrithviDabas</code> from your browser so faculty can verify live JSON responses on screen.</p>
+            <a href="#api-live" class="mt-4 inline-flex w-fit items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 dark:bg-teal-500 dark:text-slate-950">
+              <i data-lucide="arrow-down" class="h-4 w-4"></i> Jump to Live GitHub API Viewer
+            </a>
+          </div>
+        </div>
+
+        <!-- CO4 Panel -->
+        <div id="panel-co4" class="lab-panel hidden grid gap-5 md:grid-cols-3">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/60">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-teal-400">Portfolio/</span>
+            <h3 class="mt-1 font-bold text-slate-900 dark:text-white">Resume &amp; Profiles</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Includes <code class="font-mono text-xs">Resume_Prithvi_Dabas.pdf</code>, <code class="font-mono text-xs">roadmap.md</code>, LinkedIn profile screenshot, and HackerRank (<code class="font-mono text-xs">prithvidabas9</code>).</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/60">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-teal-400">Web Dev I</span>
+            <h3 class="mt-1 font-bold text-slate-900 dark:text-white">Coursework Websites</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Built a College Course Information portal, Restaurant Website, and E-commerce Landing Page using HTML5, CSS Flexbox, and Grid.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/60">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-teal-400">Academic Talks</span>
+            <h3 class="mt-1 font-bold text-slate-900 dark:text-white">Semester 1 Presentations</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Presented <em>Eigenvalues &amp; Eigenvectors</em> (Linear Algebra) and <em>Semiconductors: Band Theory &amp; PN Junctions</em> (Physics).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live GitHub REST API Section -->
+    <section id="api-live" class="mt-14 scroll-mt-20">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Live GitHub REST API Explorer</h2>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Fetches live public JSON from <code class="font-mono text-xs">https://api.github.com/users/PrithviDabas</code>.</p>
+          </div>
+          <button id="fetch-api-btn" type="button" class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 dark:bg-teal-500 dark:text-slate-950 transition-colors">
+            <i data-lucide="refresh-cw" class="h-4 w-4"></i>
+            Fetch Live Profile
+          </button>
+        </div>
+
+        <div class="mt-5 grid gap-5 lg:grid-cols-12">
+          <div id="api-summary" class="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/60 lg:col-span-5">
+            <div class="text-sm font-semibold text-slate-800 dark:text-slate-200">Account Snapshot</div>
+            <dl class="mt-3 space-y-2 text-sm">
+              <div class="flex justify-between gap-2"><dt class="text-slate-500">Username</dt><dd id="gh-login" class="font-mono font-semibold">PrithviDabas</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-slate-500">Public Repos</dt><dd id="gh-repos" class="font-mono font-semibold">—</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-slate-500">Followers</dt><dd id="gh-followers" class="font-mono font-semibold">—</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-slate-500">Following</dt><dd id="gh-following" class="font-mono font-semibold">—</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-slate-500">Status</dt><dd id="gh-status" class="font-medium text-brand-600 dark:text-teal-400">Ready to fetch</dd></div>
+            </dl>
+          </div>
+
+          <div class="rounded-xl bg-slate-950 p-4 font-mono text-xs text-slate-200 lg:col-span-7">
+            <div class="mb-2 flex items-center justify-between text-slate-400">
+              <span>API/github_profile.json (live preview)</span>
+              <button type="button" data-copy-target="api-json-output" class="copy-btn inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:bg-slate-700">
+                <i data-lucide="copy" class="h-3 w-3"></i> Copy JSON
+              </button>
+            </div>
+            <pre id="api-json-output" class="max-h-56 overflow-auto code-scroll text-teal-300">{
+  "login": "PrithviDabas",
+  "html_url": "https://github.com/PrithviDabas",
+  "note": "Click 'Fetch Live Profile' to load live GitHub REST API data."
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8-Semester Roadmap -->
+    <section id="roadmap" class="mt-14 scroll-mt-20">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">8-Semester Learning Roadmap (2026–2030)</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Structured B.Tech. CSE progression plan from <code class="font-mono text-xs">Portfolio/roadmap.md</code>.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter roadmap by year">
+          <button type="button" data-year="all" class="year-filter rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white dark:bg-teal-500 dark:text-slate-950">All</button>
+          <button type="button" data-year="1" class="year-filter rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">Year 1</button>
+          <button type="button" data-year="2" class="year-filter rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">Year 2</button>
+          <button type="button" data-year="3" class="year-filter rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">Year 3</button>
+          <button type="button" data-year="4" class="year-filter rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">Year 4</button>
+        </div>
+      </div>
+
+      <div id="roadmap-grid" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="mt-14 scroll-mt-20">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Connect With Me</h2>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">B.Tech. CSE · K.R. Mangalam University, Gurugram, Haryana</p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 dark:bg-teal-500 dark:text-slate-950 transition-colors">
+            <i data-lucide="mail" class="h-4 w-4"></i>
+            prithvidabas9@gmail.com
+          </button>
+          <a href="https://github.com/PrithviDabas" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 transition-colors">
+            <i data-lucide="github" class="h-4 w-4"></i>
+            github.com/PrithviDabas
+          </a>
+          <a href="https://www.linkedin.com/in/prithvi-dabas-831598215/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 transition-colors">
+            <i data-lucide="linkedin" class="h-4 w-4"></i>
+            LinkedIn Profile
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+    Prithvi Dabas (Roll No. 2601410052) · DeveloperPortfolio Capstone · K.R. Mangalam University
+  </footer>
+
+  <script>
+    const ROADMAP_DATA = [
+      { sem: 'Semester 1 (2026)', year: '1', focus: 'Developer Ecosystem & Web Dev I', skills: 'Linux CLI, Bash, Git/GitHub, HTML5, CSS3, JS, Python', milestone: 'Publish public DeveloperPortfolio repo & resume', active: true },
+      { sem: 'Semester 2 (2027)', year: '1', focus: 'Programming & Data Structures', skills: 'DSA in C++/Python, HackerRank/LeetCode, JS DOM', milestone: 'Solve 100+ DSA problems & build JS app', active: false },
+      { sem: 'Semester 3 (2027)', year: '2', focus: 'OOP & Backend Basics', skills: 'Node.js, Express, REST APIs, SQL/PostgreSQL', milestone: 'Full-stack CRUD app with auth & DB', active: false },
+      { sem: 'Semester 4 (2028)', year: '2', focus: 'OS, DBMS & Computer Networks', skills: 'Linux processes, indexing, Docker containers', milestone: 'Containerize & document a multi-service app', active: false },
+      { sem: 'Semester 5 (2028)', year: '3', focus: 'Algorithms & Software Engineering', skills: 'System design basics, automated testing, CI/CD', milestone: '2+ open-source PRs & CI/CD project', active: false },
+      { sem: 'Semester 6 (2029)', year: '3', focus: 'Cloud & AI/ML Foundations', skills: 'NumPy, pandas, scikit-learn, GCP/AWS', milestone: 'Deploy ML/cloud mini-project & apply for internships', active: false },
+      { sem: 'Semester 7 (2029)', year: '4', focus: 'Summer Internship & Specialization', skills: 'Production debugging, code reviews, backend/AI', milestone: 'Complete internship & start capstone prototype', active: false },
+      { sem: 'Semester 8 (2030)', year: '4', focus: 'Final Capstone & Placements', skills: 'Mock interviews, system design, portfolio polish', milestone: 'Defend B.Tech. capstone & join engineering team', active: false }
+    ];
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-msg');
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (e) {
+        showToast('Copy unavailable');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function updateBinaryConversion(rawValue) {
+      const out = document.getElementById('binary-result');
+      const n = parseInt(rawValue, 10);
+      if (Number.isNaN(n) || n < 0 || n > 65535) {
+        out.textContent = 'Enter a whole number between 0 and 65535.';
+        return;
+      }
+      if (n === 0) {
+        out.innerHTML = '<div>0 ÷ 2 = 0 remainder <strong>0</strong></div><div class="mt-2 font-bold text-brand-600 dark:text-teal-400">Result: 0₁₀ = 0₂</div>';
+        return;
+      }
+      let curr = n;
+      const steps = [];
+      const bits = [];
+      while (curr > 0) {
+        const q = Math.floor(curr / 2);
+        const r = curr % 2;
+        steps.push(`${curr} ÷ 2 = ${q}  rem ${r}`);
+        bits.unshift(r);
+        curr = q;
+      }
+      out.innerHTML =
+        '<div class="space-y-0.5">' +
+        steps.map((s) => `<div>${s}</div>`).join('') +
+        '</div>' +
+        `<div class="mt-2.5 border-t border-slate-200 pt-2 font-bold text-brand-600 dark:border-slate-800 dark:text-teal-400">Result: ${n}₁₀ = ${bits.join('')}₂</div>`;
+    }
+
+    function renderRoadmap(yearFilter) {
+      const grid = document.getElementById('roadmap-grid');
+      const items = yearFilter === 'all' ? ROADMAP_DATA : ROADMAP_DATA.filter((item) => item.year === yearFilter);
+      grid.innerHTML = items.map((item) => `
+        <article class="flex flex-col justify-between rounded-xl border ${item.active ? 'border-brand-600 ring-1 ring-brand-600/20 dark:border-teal-400' : 'border-slate-200 dark:border-slate-800'} bg-white p-4 shadow-sm dark:bg-slate-900">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-teal-400">${item.sem}</span>
+              ${item.active ? '<span class="rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-bold text-brand-700 dark:bg-teal-950 dark:text-teal-300">Current</span>' : ''}
+            </div>
+            <h3 class="mt-1.5 text-sm font-bold text-slate-900 dark:text-white">${item.focus}</h3>
+            <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400"><strong>Skills:</strong> ${item.skills}</p>
+          </div>
+          <p class="mt-3 border-t border-slate-100 pt-2.5 text-xs font-medium text-slate-700 dark:border-slate-800 dark:text-slate-300">${item.milestone}</p>
+        </article>
+      `).join('');
+    }
+
+    async function fetchGitHubProfile() {
+      const statusEl = document.getElementById('gh-status');
+      const jsonOut = document.getElementById('api-json-output');
+      statusEl.textContent = 'Fetching...';
+      try {
+        const res = await fetch('https://api.github.com/users/PrithviDabas', {
+          headers: { Accept: 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        document.getElementById('gh-login').textContent = data.login || 'PrithviDabas';
+        document.getElementById('gh-repos').textContent = data.public_repos ?? '0';
+        document.getElementById('gh-followers').textContent = data.followers ?? '0';
+        document.getElementById('gh-following').textContent = data.following ?? '0';
+        statusEl.textContent = 'Live (200 OK)';
+        const summary = {
+          login: data.login,
+          name: data.name,
+          bio: data.bio,
+          public_repos: data.public_repos,
+          followers: data.followers,
+          following: data.following,
+          created_at: data.created_at,
+          html_url: data.html_url
+        };
+        jsonOut.textContent = JSON.stringify(summary, null, 2);
+      } catch (err) {
+        statusEl.textContent = 'Offline / Rate-limited';
+        jsonOut.textContent = JSON.stringify({
+          login: 'PrithviDabas',
+          html_url: 'https://github.com/PrithviDabas',
+          error: 'Could not reach api.github.com right now. Run python3 API/fetch_github_profile.py locally.'
+        }, null, 2);
+      }
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('theme-icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('theme-icon-moon').classList.toggle('hidden', isDark);
+      try { localStorage.setItem('pd_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Theme init
+      let savedDark = false;
+      try { savedDark = localStorage.getItem('pd_theme') === 'dark'; } catch (e) {}
+      applyTheme(savedDark);
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+
+      // Mobile menu
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', isOpen);
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Lab tabs
+      const tabButtons = document.querySelectorAll('.lab-tab');
+      const panels = document.querySelectorAll('.lab-panel');
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabButtons.forEach((b) => {
+            const active = b.dataset.tab === target;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'lab-tab rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white dark:bg-teal-500 dark:text-slate-950'
+              : 'lab-tab rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800';
+          });
+          panels.forEach((p) => p.classList.toggle('hidden', p.id !== `panel-${target}`));
+        });
+      });
+
+      // Binary converter
+      const decInput = document.getElementById('dec-input');
+      updateBinaryConversion(decInput.value);
+      document.getElementById('convert-btn').addEventListener('click', () => updateBinaryConversion(decInput.value));
+      decInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') updateBinaryConversion(decInput.value);
+      });
+      document.getElementById('preset-52-btn').addEventListener('click', () => {
+        decInput.value = '52';
+        updateBinaryConversion('52');
+      });
+
+      // Simulated Bash script preview
+      document.getElementById('run-sim-btn').addEventListener('click', () => {
+        const now = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+        document.getElementById('sim-terminal').textContent =
+`==================================================
+           WORKSTATION DIAGNOSTIC REPORT
+==================================================
+Student Name  : Prithvi Dabas
+Roll Number   : 2601410052
+University    : K.R. Mangalam University (B.Tech. CSE)
+Generated On  : ${now}
+--------------------------------------------------
+OS & Kernel   : Linux 6.8.x (x86_64)
+Status        : All 5 capstone folders verified [OK]
+==================================================`;
+      });
+
+      // Copy buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.dataset.copyTarget);
+          if (el) copyText(el.textContent, 'Copied to clipboard');
+        });
+      });
+
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        copyText('prithvidabas9@gmail.com', 'Email copied: prithvidabas9@gmail.com');
+      });
+
+      // GitHub API button
+      document.getElementById('fetch-api-btn').addEventListener('click', fetchGitHubProfile);
+
+      // Roadmap filters
+      renderRoadmap('all');
+      const yearBtns = document.querySelectorAll('.year-filter');
+      yearBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const yr = btn.dataset.year;
+          yearBtns.forEach((b) => {
+            const active = b.dataset.year === yr;
+            b.className = active
+              ? 'year-filter rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white dark:bg-teal-500 dark:text-slate-950'
+              : 'year-filter rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300';
+          });
+          renderRoadmap(yr);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
